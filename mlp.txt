@@ -1,0 +1,52 @@
+program -> INT_MAIN LBRACE lista_instructiuni RBRACE
+lista_instructiuni -> instructiune
+lista_instructiuni -> instructiune lista_instructiuni
+instructiune -> declarare
+instructiune -> atribuire
+instructiune -> intrare
+instructiune -> iesire
+instructiune -> selectie
+instructiune -> ciclare
+declarare -> tip lista_id SEMICOLON
+declarare -> STRUCT LBRACE lista_declarari_interne RBRACE lista_id
+tip -> INT
+tip -> FLOAT
+lista_declarari_interne -> declarare_simpla
+lista_declarari_interne -> declarare_simpla lista_declarari_interne
+declarare_simpla -> tip lista_id SEMICOLON
+lista_id -> ID
+lista_id -> ID COMMA lista_id
+lista_id -> ID ASSIGN expresie
+atribuire -> ID ASSIGN expresie SEMICOLON
+atribuire -> ID DOT ID ASSIGN expresie SEMICOLON
+intrare -> CIN SHIFT_RIGHT lista_valori SEMICOLON
+lista_valori -> valoare
+lista_valori -> valoare SHIFT_RIGHT lista_valori
+valoare -> ID
+valoare -> ID DOT ID
+iesire -> COUT SHIFT_LEFT lista_elemente SEMICOLON
+lista_elemente -> element
+lista_elemente -> element SHIFT_LEFT lista_elemente
+element -> expresie
+element -> CONST_STRING
+selectie -> IF LPAR conditie RPAR LBRACE lista_instructiuni RBRACE
+selectie -> IF LPAR conditie RPAR LBRACE lista_instructiuni RBRACE ELSE LBRACE lista_instructiuni RBRACE
+ciclare -> WHILE LPAR conditie RPAR LBRACE lista_instructiuni RBRACE
+expresie -> termen
+expresie -> expresie op_aritmetic termen
+termen -> ID
+termen -> CONST
+termen -> ID DOT ID
+termen -> LPAR expresie RPAR
+conditie -> expresie op_relational expresie
+op_aritmetic -> PLUS
+op_aritmetic -> MINUS
+op_aritmetic -> MUL
+op_aritmetic -> DIV
+op_aritmetic -> MOD
+op_relational -> GT
+op_relational -> LT
+op_relational -> GTE
+op_relational -> LTE
+op_relational -> EQ
+op_relational -> NEQ
